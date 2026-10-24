@@ -1,0 +1,42 @@
+{
+  "model": "MultiModalityPerceiver",
+  "selected_epoch": 10,
+  "epochs_run": 22,
+  "validation": {
+    "n": 77,
+    "accuracy": 0.8311688311688312,
+    "macro_f1": 0.7080781568970544,
+    "auroc": 0.7161290322580646,
+    "sensitivity": 0.4666666666666667,
+    "specificity": 0.9193548387096774,
+    "confusion_matrix": [
+      [
+        57,
+        5
+      ],
+      [
+        8,
+        7
+      ]
+    ]
+  },
+  "test": {
+    "n": 154,
+    "accuracy": 0.8051948051948052,
+    "macro_f1": 0.7169117647058824,
+    "auroc": 0.7397849462365592,
+    "sensitivity": 0.6333333333333333,
+    "specificity": 0.8467741935483871,
+    "confusion_matrix": [
+      [
+        105,
+        19
+      ],
+      [
+        11,
+        19
+      ]
+    ]
+  },
+  "parameters": 6747280
+}

@@ -1,0 +1,11 @@
+{
+  "python": "3.11.3",
+  "torch": "2.9.1+cu126",
+  "torchvision": "0.24.1+cu126",
+  "numpy": "2.2.0",
+  "scipy": "1.14.1",
+  "sklearn": "1.7.2",
+  "opencv": "5.0.0",
+  "einops": "0.8.2",
+  "Pillow": "11.0.0"
+}

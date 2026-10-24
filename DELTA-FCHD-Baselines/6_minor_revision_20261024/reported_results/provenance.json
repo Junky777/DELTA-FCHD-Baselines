@@ -1,0 +1,58 @@
+{
+  "protocol_sha256": "d7e815845df5fb3c1c19c8213c8fc68005d01491ae9f2acb8897ff039cc4928d",
+  "script_sha256": "bcbf77beebcb32c929e2839133268f536980fe9d814525fa73a1ce4fd0271930",
+  "vendor_commit": "e63eacd0f822a2d75afd1b525aed7119bf502348",
+  "parameters": 6747280,
+  "trainable_parameters": 6747280,
+  "torch": "2.9.1+cu126",
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "cache_manifest_sha256": "7ac937ec8bf53ea689b53ed47eeefc3ab179b55eb5c3f5be67f8b89fed0060af",
+  "configuration": {
+    "date": "2026-10-23",
+    "architecture": "MultiModalityPerceiver, third-party PyTorch implementation of Perceiver (Jaegle et al., ICML 2021)",
+    "implementation": "https://github.com/fac2003/perceiver-multi-modality-pytorch",
+    "inputs": "Five 224x224 static views as five named 2D streams plus the paired 32-frame 224x224 video as one 3D stream, all jointly input in one model call",
+    "tokenization": "Non-overlapping 16x16 RGB patches; 768 pixel channels per token; original implementation's Fourier spatial/temporal and stream encodings",
+    "initialization": "Random initialization; all parameters trained jointly; no frozen AB-MIL or Video Swin features",
+    "model": {
+      "depth": 3,
+      "num_latents": 64,
+      "latent_dim": 256,
+      "cross_heads": 1,
+      "latent_heads": 4,
+      "cross_dim_head": 64,
+      "latent_dim_head": 64,
+      "num_latent_blocks_per_layer": 2,
+      "num_freq_bands": 6,
+      "max_freq": 10.0,
+      "use_gelu": true,
+      "ff_dropout": 0.1,
+      "attn_dropout": 0.0,
+      "weight_tie_layers": false
+    },
+    "training": {
+      "seed": 20261023,
+      "batch_size": 8,
+      "maximum_epochs": 60,
+      "minimum_epochs": 20,
+      "patience": 12,
+      "optimizer": "AdamW",
+      "learning_rate": 0.0003,
+      "weight_decay": 0.01,
+      "scheduler": "cosine, T_max=60",
+      "gradient_clip_norm": 1.0,
+      "loss": "Cross entropy, inverse training-class-frequency weights",
+      "selection": "Highest validation Macro F1, earlier epoch retained on ties",
+      "augmentation": "None; no horizontal flipping",
+      "threshold": "Argmax, no threshold tuning",
+      "batch_note": "Batch size increased from 4 to 8 after the memory-only training smoke test, before formal fitting or validation/test evaluation."
+    },
+    "split": {
+      "Train": 521,
+      "Val": 77,
+      "Test": 154
+    },
+    "evaluation": "Test once after validation-based model selection. Do not choose architecture, hyperparameters or training duration by test results.",
+    "gestational_age": "Not supplied to the image-video classifier; linked clinical ages are reserved for confounding/sensitivity analyses."
+  }
+}

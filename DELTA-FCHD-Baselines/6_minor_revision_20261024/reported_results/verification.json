@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "patients": 752,
+  "validation_cases": 77,
+  "test_cases": 154,
+  "parameters": 6747280,
+  "all_parameters_trainable": true,
+  "six_input_streams_receive_gradients": true,
+  "selected_by_validation_only": true,
+  "selected_epoch": 10,
+  "prediction_metrics_consistent": true
+}

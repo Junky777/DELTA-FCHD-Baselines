@@ -1,0 +1,9 @@
+numpy
+scipy
+scikit-learn
+torch>=2.0
+torchvision
+einops
+psutil
+Pillow
+opencv-python
